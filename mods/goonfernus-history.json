@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "release-2.0.0",
+      "contentRevision": "rev-cf9b06f4f71e",
+      "version": "2.0.0",
+      "publishedAt": "2026-12-26T18:15:19Z",
+      "changelog": "Reworked model, animations, voicelines, effects, portraits and ability icons.",
+      "artifacts": [
+        {
+          "id": "goonfernus-vpk",
+          "filename": "goonfernus2.vpk",
+          "format": "vpk",
+          "download": {
+            "url": "https://github.com/deadlock-skins/goonfernus/releases/download/v2.0.0/goonfernus2.vpk"
+          },
+          "size": 88367316,
+          "hashes": {
+            "sha256": "cf9b06f4f71edcc37448221e0df66eeeddbb099359a638c9c6caad5327b627a5"
+          }
+        }
+      ],
+      "installation": {
+        "mode": "manual"
+      }
+    }
+  ],
+  "nextCursor": null
+}

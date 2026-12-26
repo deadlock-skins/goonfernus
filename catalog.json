@@ -1,0 +1,12 @@
+{
+  "snapshotId": "goonfernus-2026-12-26-2.0.0-r2",
+  "items": [
+    {
+      "id": "goonfernus",
+      "title": "Goonfernus",
+      "availability": "available",
+      "isNsfw": true,
+      "detailUrl": "./mods/goonfernus.json"
+    }
+  ]
+}

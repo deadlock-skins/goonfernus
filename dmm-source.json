@@ -1,0 +1,32 @@
+{
+  "format": "dmm-source",
+  "protocolVersion": "1.0",
+  "sourceId": "goonfernus-source",
+  "name": "Goonfernus Mod Source",
+  "gameId": "deadlock",
+  "iconUrl": "./media/icon.png",
+  "homepageUrl": "https://deadlock-skins.github.io/goonfernus/",
+  "description": "18+ Infernus skin for Deadlock.",
+  "catalog": {
+    "kind": "static",
+    "indexUrl": "./catalog.json"
+  },
+  "networkOrigins": {
+    "api": [
+      "https://deadlock-skins.github.io"
+    ],
+    "downloads": [
+      "https://deadlock-skins.github.io",
+      "https://github.com",
+      "https://objects.githubusercontent.com",
+      "https://release-assets.githubusercontent.com"
+    ],
+    "media": [
+      "https://deadlock-skins.github.io"
+    ]
+  },
+  "capabilities": {
+    "search": "local",
+    "releaseHistory": true
+  }
+}

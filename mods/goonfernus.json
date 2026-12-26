@@ -1,0 +1,59 @@
+{
+  "id": "goonfernus",
+  "title": "Goonfernus",
+  "availability": "available",
+  "isNsfw": true,
+  "author": "Andrey Sorokin",
+  "hero": "infernus",
+  "contentType": "skins",
+  "tags": [
+    "infernus",
+    "goonfernus",
+    "skin",
+    "overhaul",
+    "nsfw",
+    "animations",
+    "voicelines",
+    "vfx",
+    "icons",
+    "portraits"
+  ],
+  "homepageUrl": "https://deadlock-skins.github.io/goonfernus/",
+  "updatedAt": "2026-12-26T18:15:19Z",
+  "descriptionFormat": "markdown",
+  "description": "18+ Infernus skin: model, animations, voicelines with English subtitles, ability effects and sounds, portraits, icons.\n\nThe ultimate charge animation only plays locally and in Sandbox.",
+  "images": [
+    "../media/cover.jpg",
+    "../media/cover_poster.jpg",
+    "../media/shot_01_shop.jpg",
+    "../media/shot_02_front.jpg",
+    "../media/shot_03_back.jpg",
+    "../media/ability_icons.png",
+    "../media/portrait_default.png"
+  ],
+  "releaseHistoryUrl": "./goonfernus-history.json",
+  "release": {
+    "id": "release-2.0.0",
+    "contentRevision": "rev-cf9b06f4f71e",
+    "version": "2.0.0",
+    "publishedAt": "2026-12-26T18:15:19Z",
+    "changelog": "Reworked model, animations, voicelines, effects, portraits and ability icons.",
+    "artifacts": [
+      {
+        "id": "goonfernus-vpk",
+        "filename": "goonfernus2.vpk",
+        "format": "vpk",
+        "download": {
+          "url": "https://github.com/deadlock-skins/goonfernus/releases/download/v2.0.0/goonfernus2.vpk"
+        },
+        "size": 88367316,
+        "hashes": {
+          "sha256": "cf9b06f4f71edcc37448221e0df66eeeddbb099359a638c9c6caad5327b627a5"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "manual"
+    }
+  }
+}

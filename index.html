@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goonfernus</title>
+  <meta name="description" content="18+ Infernus skin for Deadlock.">
+  <link rel="icon" href="./media/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Jockey+One&display=swap">
+  <style>
+    :root { --bg: #111615; --line: #2c3633; --cream: #efe3c8; --dim: #9aa69f; --red: #d2432a; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--bg); color: var(--cream); font: 18px/1.5 "Alegreya Sans", "Segoe UI", sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    h1, h2, .btn, .clips button { font-family: "Jockey One", Impact, sans-serif; font-weight: 400; text-transform: uppercase; }
+    h1 { font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: .9; }
+    h2 { font-size: 1.7rem; line-height: 1.1; }
+    .dim { color: var(--dim); }
+
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: 28px; }
+    header p { margin-top: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 12px 22px; font-size: 1.25rem; line-height: 1.2; text-decoration: none; border: 2px solid var(--cream); }
+    .btn:hover { background: var(--cream); color: var(--bg); }
+    .btn.main { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn.main:hover { background: #b83720; border-color: #b83720; }
+
+    /* keeps the picture and the ability tabs on one screen */
+    .stage { max-width: max(320px, calc((100vh - 290px) * 16 / 9)); margin: 0 auto; }
+    .stage > img, .stage > video { display: block; width: 100%; height: auto; background: #000; }
+    .stage > img { aspect-ratio: 16 / 9; }
+    .stage > video { aspect-ratio: 1280 / 610; }
+    .stage > [hidden] { display: none; }
+    .clips { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .clips button { display: flex; align-items: center; gap: 14px; padding: 14px 12px; font-size: 1.2rem; line-height: 1.1; text-align: left; background: none; color: var(--dim); border: 0; border-top: 4px solid transparent; cursor: pointer; }
+    .clips button:hover { color: var(--cream); }
+    .clips button[aria-pressed="true"] { color: var(--cream); border-top-color: var(--red); }
+    .clips i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: url("./media/ability_icons.png") var(--x) -63px / 226px auto; }
+
+    details { border-bottom: 1px solid var(--line); }
+    summary { padding: 22px 0; font: 400 1.7rem/1.1 "Jockey One", Impact, sans-serif; text-transform: uppercase; cursor: pointer; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-bottom: 28px; }
+    .shots img { display: block; width: 100%; height: auto; }
+
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 44px; }
+    .install p { margin-top: 10px; }
+    .url { display: flex; gap: 12px; align-items: baseline; font-size: 1rem; }
+    .url code { overflow-wrap: anywhere; }
+    .url button { font: inherit; color: var(--cream); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 16px 48px; }
+      .btn { flex: 1 1 100%; text-align: center; }
+      .actions { width: 100%; }
+      .stage { max-width: none; }
+      .clips button { flex-direction: column; gap: 8px; padding: 12px 4px; font-size: 1rem; text-align: center; }
+      .install, .shots { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Goonfernus</h1>
+      <p>Infernus skin for Deadlock. 18+</p>
+    </div>
+    <div class="actions">
+      <a class="btn main" id="install" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fdeadlock-skins.github.io%2Fgoonfernus%2Fdmm-source.json&amp;source=goonfernus-source&amp;listing=goonfernus">Install with DMM</a>
+      <a class="btn" href="https://github.com/deadlock-skins/goonfernus/releases/latest/download/goonfernus2.vpk">Download VPK</a>
+    </div>
+  </header>
+
+  <div class="stage">
+  <img id="cover" src="./media/cover.jpg" width="1920" height="1080" alt="Goonfernus on the hero select screen">
+  <video id="player" controls playsinline hidden></video>
+  <div class="clips">
+    <button type="button" aria-pressed="false" data-src="./media/video_01.mp4?v=2"><i style="--x:-27px"></i>Special Cock(tail)</button>
+    <button type="button" aria-pressed="false" data-src="./media/video_02.mp4?v=2"><i style="--x:-77px"></i>Cum Dash</button>
+    <button type="button" aria-pressed="false" data-src="./media/video_03.mp4?v=2"><i style="--x:-177px"></i>Concussive Cumbustion</button>
+  </div>
+  </div>
+
+  <details>
+    <summary>Screenshots</summary>
+    <div class="shots">
+      <a href="./media/shot_02_front.jpg?v=2"><img src="./media/shot_02_front.jpg?v=2" width="1920" height="920" loading="lazy" alt="In the lobby, front"></a>
+      <a href="./media/shot_03_back.jpg?v=2"><img src="./media/shot_03_back.jpg?v=2" width="1920" height="920" loading="lazy" alt="In the lobby, back"></a>
+    </div>
+  </details>
+
+  <div class="install">
+    <section>
+      <h2>Mod manager</h2>
+      <p>Get <a href="https://deadlockmods.app/download">Deadlock Mod Manager</a>, allow NSFW mods in its settings, then press Install with DMM. 1-click install needs DMM 2.4.0+.</p>
+      <p class="url dim"><code id="source">https://deadlock-skins.github.io/goonfernus/dmm-source.json</code><button type="button" id="copy">Copy</button></p>
+    </section>
+    <section>
+      <h2>Manual</h2>
+      <p>Download the VPK and add it in the manager: Mods Library, Add Local Mod.</p>
+      <p class="dim"><a href="https://github.com/deadlock-skins/goonfernus/releases">All versions</a></p>
+    </section>
+  </div>
+</main>
+<script>
+  const player = document.getElementById("player");
+  const cover = document.getElementById("cover");
+  const clips = document.querySelectorAll(".clips button");
+  // Plays the clip of the given ability in place of the cover; no ability brings the cover back.
+  function show(active) {
+    clips.forEach((c) => c.setAttribute("aria-pressed", c === active));
+    cover.hidden = Boolean(active);
+    player.hidden = !active;
+    if (active) {
+      player.src = active.dataset.src;
+      player.play().catch(() => {});
+    } else {
+      player.pause();
+    }
+  }
+  clips.forEach((b) => b.addEventListener("click", () => show(b.getAttribute("aria-pressed") === "true" ? null : b)));
+  player.addEventListener("ended", () => { if (!document.fullscreenElement) show(null); });
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const url = document.getElementById("source").textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      e.target.textContent = "Copied";
+      setTimeout(() => (e.target.textContent = "Copy"), 1600);
+    } catch { prompt("Source URL", url); }
+  });
+</script>
+</body>
+</html>
