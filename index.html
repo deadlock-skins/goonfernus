@@ -132,18 +132,6 @@
       setTimeout(() => (e.target.textContent = "Copy"), 1600);
     } catch { prompt("Source URL", url); }
   });
-
-  // Anonymous visit counters, shown on stats.html: one hit per browser, plus one per browser per day (UTC).
-  if (location.hostname === "deadlock-skins.github.io") {
-    try {
-      const hit = (key) => fetch("https://abacus.jasoncameron.dev/hit/goonfernus-site/" + key, { keepalive: true }).then((r) => r.ok);
-      const today = new Date().toISOString().slice(0, 10);
-      if (!localStorage.noCount) {
-        if (!localStorage.visited) hit("visitors").then((ok) => { if (ok) localStorage.visited = "1"; }).catch(() => {});
-        if (localStorage.lastDay !== today) hit("day-" + today).then((ok) => { if (ok) localStorage.lastDay = today; }).catch(() => {});
-      }
-    } catch { /* storage is blocked: skip counting */ }
-  }
 </script>
 </body>
 </html>
