@@ -71,7 +71,7 @@
     </div>
     <div class="actions">
       <a class="btn main" id="install" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fdeadlock-skins.github.io%2Fgoonfernus%2Fdmm-source.json&amp;source=goonfernus-source&amp;listing=goonfernus">Install with DMM</a>
-      <a class="btn" href="https://github.com/deadlock-skins/goonfernus/releases/latest/download/goonfernus2.vpk">Download VPK</a>
+      <a class="btn" id="download" href="https://github.com/deadlock-skins/goonfernus/releases/latest/download/goonfernus2.vpk">Download VPK</a>
     </div>
   </header>
 
@@ -117,6 +117,7 @@
     player.hidden = !active;
     if (active) {
       player.src = active.dataset.src;
+      track("clip_play", { clip: active.textContent.trim() });
       player.play().catch(() => {});
     } else {
       player.pause();
@@ -132,6 +133,29 @@
       setTimeout(() => (e.target.textContent = "Copy"), 1600);
     } catch { prompt("Source URL", url); }
   });
+
+  // PostHog: page views, button clicks and clip plays. No cookies, no session recording.
+  function track(name, props) {
+    if (window.posthog?.__loaded) posthog.capture(name, props, { transport: "sendBeacon" });
+  }
+  document.getElementById("install").addEventListener("click", () => track("install_click"));
+  document.getElementById("download").addEventListener("click", () => track("vpk_download"));
+  if (location.hostname === "deadlock-skins.github.io") {
+    const s = document.createElement("script");
+    s.src = "https://eu-assets.i.posthog.com/static/array.js";
+    s.async = true;
+    s.onload = () => posthog.init("phc_r8Fs9DgRb7VuDVwuKTcZFkeYN4qerBf8WkQRBpkPpqxi", {
+      api_host: "https://eu.i.posthog.com",
+      ui_host: "https://eu.posthog.com",
+      persistence: "memory",
+      person_profiles: "identified_only",
+      capture_pageview: true,
+      autocapture: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+    });
+    document.head.append(s);
+  }
 </script>
 </body>
 </html>
